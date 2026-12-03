@@ -33,6 +33,24 @@ Resolución del seminario de transformaciones, cámaras y matrices en Unity.
 | 16 | Matriz de modelo a mano | — | — | — |
 | 17–19 | Escena de tres cubos y depuración del pipeline | `Ejercicios_17_19` | `Ej17_19_DebugMatrices` | `ej17_*.png`, `ej18_diagrama.png`, `ej19_*.png` |
 
+### Estructura del repositorio
+
+```
+.
+├── Readme.md                  (este documento)
+├── Docs/
+│   └── Seminario 5 - Mundos VIrtuales.md   (enunciado)
+├── Assets/
+│   ├── Scenes/                (una escena por ejercicio o grupo de ejercicios)
+│   ├── Scripts/               (scripts de los ejercicios + MatrixUtil.cs)
+│   ├── Materials/             (materiales de los cubos)
+│   └── Settings/              (URP)
+├── Packages/
+├── ProjectSettings/
+├── Scripts/                   (copia de Assets/Scripts para consultarlos sin abrir Unity)
+└── Screenshots/               (capturas y GIFs de cada ejercicio)
+```
+
 ## 1. Funciones y propiedades para traslación, rotación y escalado (local y global)
 
 Todo se hace mediante el componente `Transform` (`transform` dentro de un `MonoBehaviour`).
@@ -136,9 +154,6 @@ transform.localScale = new Vector3(2, 1, 1);
 
 Para obtener de verdad la secuencia B (S·R) en Unity hay que usar **jerarquía**: un objeto **padre** con escala (2,1,1) y un **hijo** rotado 45° en Z. Así, `M_hijo_mundo = M_padre · M_hijo = S · R`, y se ve el cubo deformado. Esta es también la razón de que `lossyScale` sea "lossy": una escala no uniforme en el padre combinada con una rotación en el hijo produce una cizalla que no se puede representar con un simple vector de escala.
 
-> 🛠️ **Escena `Ejercicios_2_3`:** `CubeA` tiene escala (2, 1, 1) y rotación (0, 0, 45), que es la secuencia A. `PadreB` es un objeto vacío con escala (2, 1, 1), y su hijo `CubeB` tiene rotación (0, 0, 45) y escala 1, que es la secuencia B.
-> 📸 Vista frontal con los dos cubos: A es un rectángulo inclinado 45° (conserva los ángulos rectos) y B un romboide aplastado (cizalla).
-
 ![ej03_A_vs_B](Screenshots/ej03_A_vs_B.png)
 
 ## 4. Coordenadas globales de P_local = (1, 1, 1) con Position (2, 0, −5) y Rotation (0, 90, 0)
@@ -181,14 +196,6 @@ esfera.GetComponent<Renderer>().material.SetFloat("_Cull", 0f);
 
 Script completo: [`Scripts/Ej05_06_NearClip.cs`](Scripts/Ej05_06_NearClip.cs) (crea la esfera, la coloca y configura el frustum).
 
-> 🛠️ **Cómo reproducirlo** (escena `Ejercicios_5_6`)
-> 1. La **Main Camera** lleva `Ej05_06_NearClip` con **Modo = Ej5_RecortadaParcialmente**. La esfera la crea el script al pulsar **Play**.
-> 2. En Play se ve la esfera "abierta": falta el casquete más cercano a la cámara y por el hueco circular se ve el interior (más oscuro, porque está a contraluz).
-> 3. En la vista **Scene**, con la cámara seleccionada, se ve el frustum y el plano cercano atravesando la esfera.
->
-> 📸 Vista Game con la esfera recortada.
-> 📸 Vista Scene con el frustum cortando la esfera, más el Inspector de la cámara mostrando `Clipping Planes → Near = 2.5`.
-
 ![ej05 game](Screenshots/ej05_game.png)
 ![ej05 scene](Screenshots/ej05_scene.png)
 
@@ -200,13 +207,6 @@ Con la misma escena (esfera en z ∈ [2, 4]), basta con poner el plano cercano *
 cam.nearClipPlane = 5f;   // near > 4 -> esfera totalmente fuera (por delante del plano cercano)
 cam.farClipPlane  = 100f; // far siempre debe ser > near
 ```
-
-> 🛠️ **Cómo reproducirlo** (escena `Ejercicios_5_6`)
-> 1. Mismo script con **Modo = Ej6_FueraDeVista**. En Play, la vista Game queda vacía (solo el skybox).
-> 2. En la vista Scene se ve la esfera **entre la cámara y el plano cercano** del frustum.
->
-> 📸 Vista Game sin esfera.
-> 📸 Vista Scene con la esfera delante del plano near, más el Inspector con `Near = 5`.
 
 ![ej06 game](Screenshots/ej06_game.png)
 ![ej06 scene](Screenshots/ej06_scene.png)
@@ -234,13 +234,6 @@ El efecto produce una sensación de desorientación y se usa en cine (*Vértigo*
 
 Script: [`Scripts/Ej07_DollyZoom.cs`](Scripts/Ej07_DollyZoom.cs).
 
-> 🛠️ **Cómo reproducirlo** (escena `Ejercicio_7`)
-> 1. Un cubo como sujeto y tres cilindros detrás a distintas distancias, que hacen de fondo.
-> 2. La cámara lleva `Ej07_DollyZoom` con el cubo como **Objetivo**.
-> 3. En **Play**, el FOV oscila entre 60° y 10°: el cubo mantiene su tamaño en pantalla mientras el fondo "se estira y encoge".
->
-> 📸 Animación del Dolly Zoom (FOV de 60 a 10).
-
 ![ej07 dolly zoom](Screenshots/ej07.gif)
 
 ## 8. ¿Es correcta la afirmación sobre "proyectar al espacio 2D" con Orthographic?
@@ -263,9 +256,6 @@ cam.fieldOfView = 60f;
 ```
 
 Script con botón para alternar: [`Scripts/Ej08_Proyeccion.cs`](Scripts/Ej08_Proyeccion.cs).
-
-> 🛠️ **Escena `Ejercicio_8`:** un suelo y una fila de cubos iguales a distintas distancias. La cámara lleva `Ej08_Proyeccion`, con un botón que alterna `cam.orthographic`.
-> 📸 La misma escena en perspectiva (los cubos lejanos se ven más pequeños y las líneas convergen) y en ortográfica (todos del mismo tamaño y las paralelas siguen paralelas).
 
 ![ej08_persp](Screenshots/ej08_persp.png)
 ![ej08_ortho](Screenshots/ej08_ortho.png)
@@ -294,13 +284,6 @@ transform.rotation = Quaternion.RotateTowards(transform.rotation, qDestino, grad
 - `Slerp` interpola sobre la hipersfera unidad: la velocidad angular es constante y se evitan el *gimbal lock* y las deformaciones que daría interpolar ángulos de Euler. `SmoothStep` suaviza el principio y el final.
 
 Script de prueba: [`Scripts/Ej09_Quaternions.cs`](Scripts/Ej09_Quaternions.cs). En el Start rota 60° en Y global y, al pulsar el botón **Iniciar Slerp**, interpola (3 s) hasta mirar al objetivo.
-
-> 🛠️ **Cómo reproducirlo** (escena `Ejercicio_9`)
-> 1. `Giratorio` es un cubo en (0, 0.5, 0) con un cubo hijo como "nariz" en local (0, 0, 0.75) y escala (0.2, 0.2, 0.5), para ver hacia dónde mira.
-> 2. La esfera objetivo está en (−4, 0.5, 2), a unos −63° en Y, así que el Slerp gira ~120° desde la orientación inicial (60°).
-> 3. `Giratorio` lleva `Ej09_Quaternions` con la esfera como *Objetivo*. En Play se pulsa **Iniciar Slerp**.
->
-> 📸 El Slerp completo, desde el cubo girado 60° hasta que apunta al objetivo (ángulo = 0°).
 
 ![ej09](Screenshots/ej09.gif)
 
@@ -337,9 +320,9 @@ Ejemplo con FOV = 60°, aspect 16:9, near = 0.3 y far = 1000:
 | 0.0000  0.0000  -1.0000   0.0000 |
 ```
 
-> 🛠️ **Escena `Ejercicios_10_13`:** la cámara lleva `Ej10_13_Matrices` con el cubo como **Objeto**. En Play se pulsa **Volcar matrices**.
-> 📸 Volcado en perspectiva.
-> ✍️ **Resultado obtenido** (cámara en (0, 1, −10), Game view *Free Aspect*):
+> **Escena `Ejercicios_10_13`:** la cámara lleva `Ej10_13_Matrices` con el cubo como **Objeto**. En Play se pulsa **Volcar matrices**.
+> Volcado en perspectiva.
+> **Resultado obtenido** (cámara en (0, 1, −10), Game view *Free Aspect*):
 > ```
 > P (projectionMatrix) =
 > |    0.9036    0.0000    0.0000    0.0000 |
@@ -398,9 +381,9 @@ Ejemplo con size = 5, aspect 16:9, near = 0.3 y far = 1000:
 
 La última fila es (0, 0, 0, 1), así que **w = 1**: no hay división de perspectiva.
 
-> 🛠️ Con el mismo script, se pulsa **-> Ortográfica** y luego **Volcar matrices**.
-> 📸 Volcado en ortográfica.
-> ✍️ **Resultado obtenido:**
+> Con el mismo script, se pulsa **-> Ortográfica** y luego **Volcar matrices**.
+> Volcado en ortográfica.
+> **Resultado obtenido:**
 > ```
 > P (projectionMatrix) =
 > |    0.1043    0.0000    0.0000    0.0000 |
@@ -476,8 +459,8 @@ Consecuencias:
 - La matriz de proyección está hecha para esa convención: tiene −1 en la posición [3,2], lo que hace que w_clip = −z_view, que es positivo para los puntos visibles.
 - El script `Ej10_13_Matrices.cs` imprime `worldToCameraMatrix` y `cam.transform.worldToLocalMatrix`. Comparándolas se ve que **la tercera fila tiene el signo cambiado**.
 
-> 📸 Las dos matrices V en la salida del script (escena `Ejercicios_10_13`).
-> ✍️ **Resultado obtenido** (cámara en (0, 1, −10), sin rotación):
+> Las dos matrices V en la salida del script (escena `Ejercicios_10_13`).
+> **Resultado obtenido** (cámara en (0, 1, −10), sin rotación):
 > ```
 > V (worldToCameraMatrix) =                 cam.transform.worldToLocalMatrix =
 > |  1.0000  0.0000   0.0000    0.0000 |    |  1.0000  0.0000  0.0000   0.0000 |
@@ -522,9 +505,9 @@ public class Ej14_MVP : MonoBehaviour
 
 (Archivo: [`Scripts/Ej14_MVP.cs`](Scripts/Ej14_MVP.cs).)
 
-> 🛠️ **Escena `Ejercicio_14`:** la Main Camera lleva `Ej14_MVP` con el cubo como **Objeto**. El cálculo se hace en `Start` al pulsar **Play**.
-> 📸 Console con las cuatro matrices y el vértice de prueba en clip y NDC.
-> ✍️ **Resultado obtenido** (cámara en (0, 1, −10); cubo con Position (1, 0.5, 3), Rotation (0, 45, 0) y Scale (1, 2, 1)):
+> **Escena `Ejercicio_14`:** la Main Camera lleva `Ej14_MVP` con el cubo como **Objeto**. El cálculo se hace en `Start` al pulsar **Play**.
+> Console con las cuatro matrices y el vértice de prueba en clip y NDC.
+> **Resultado obtenido** (cámara en (0, 1, −10); cubo con Position (1, 0.5, 3), Rotation (0, 45, 0) y Scale (1, 2, 1)):
 > ```
 > P =
 > |    0.5030    0.0000    0.0000    0.0000 |
@@ -584,9 +567,6 @@ Por ejemplo, con `rotacion` = (0, 90, 0) en un cubo en (0, 0.5, 0) con escala 1 
 | 0  0  0  1.0 |
 ```
 
-> 🛠️ **Escena `Ejercicio_15`:** el script está en la Main Camera.
-> 📸 Game View con la matriz DESPUÉS y Console con ANTES y DESPUÉS.
-
 **Resultado obtenido.** El script se añadió a la **Main Camera**, que también es un objeto de la escena, en Position (0, 1, −10), con `rotacion` = (0, 45, 30):
 
 ```
@@ -635,23 +615,6 @@ M\cdot P=\begin{pmatrix}2\cdot0.5+3\\2\cdot0.5+1\\2\cdot0.5+1\\1\end{pmatrix}=\b
 (En Unity: `transform.TransformPoint(new Vector3(0.5f,0.5f,0.5f))` devuelve (4, 2, 2).)
 
 ## 17. Escena con cámara, suelo y tres cubos + script de depuración de matrices
-
-> 🛠️ **Montaje de la escena `Ejercicios_17_19`** (el ejercicio 18 está calculado a mano con estos valores)
->
-> 1. **Main Camera:** Position **(0, 3, −10)**, Rotation **(0, 0, 0)**, Scale (1,1,1). Projection **Perspective**, FOV **60**, Near **0.3**, Far **1000**.
-> 2. **Suelo:** `GameObject → 3D Object → Plane`, nombre `Suelo`, Position (0, 0, 0), Scale (2, 1, 2).
-> 3. **Cubos** (`GameObject → 3D Object → Cube`), todos con Rotation (0,0,0) y Scale (1,1,1):
->    - `CuboRojo` → Position **(−2, 0.5, 0)**
->    - `CuboVerde` → Position **(0, 0.5, 3)**
->    - `CuboAzul` → Position **(2, 0.5, 0)**
-> 4. **Colores:** materiales URP `MatRojo`, `MatVerde` y `MatAzul` (en `Assets/Materials/`), uno por cubo.
-> 5. **Script:** `Ej17_19_DebugMatrices` en la **Main Camera**, con los tres cubos asignados.
-> 6. **Game View en Full HD (1920×1080):** los píxeles del ejercicio 18 dependen de la resolución.
-> 7. **Play**. A la derecha aparecen V, P y, para cada cubo, M y el vértice (0.5, 0.5, 0.5) en Local, World, View, Clip, NDC y Screen. También sale todo en la Console.
->
-> 📸 Vista Scene con la escena montada y la Hierarchy.
-> 📸 Vista Game en Play con el texto de las matrices.
-> 📸 Console con el volcado completo.
 
 ![ej17_scene](Screenshots/ej17_scene.png)
 ![ej17_game](Screenshots/ej17_game.png)
@@ -785,17 +748,6 @@ Todas las componentes están en [−1, 1], así que el punto está dentro del vo
 
 ## 19. Cambios en M, V y P al mover objetos, rotar la cámara y cambiar la proyección
 
-> El enunciado dice "escena del ejercicio 16", pero se refiere a la del **17** (la de los tres cubos).
-
-> 🛠️ **Cómo reproducirlo** (escena `Ejercicios_17_19`, script `Ej17_19_DebugMatrices`, botones arriba a la izquierda)
-> 1. **Play** (Game View a 1920×1080).
-> 2. **Mover cubo rojo +1 X**.
-> 3. **Rotar cubo rojo 30º Y**.
-> 4. **Rotar cámara 15º Y**.
-> 5. **Proyección -> Ortográfica**.
->
-> Los cambios son acumulativos: cada paso parte del estado anterior. Hay una captura por paso.
-
 ![ej19 inicial](Screenshots/ej19_0_inicial.png)
 
 Seguimiento del vértice local (0.5, 0.5, 0.5) del **cubo rojo** en cada paso (valores del script):
@@ -907,23 +859,3 @@ Con la proyección ortográfica, el vértice del cubo rojo en Clip tiene **w = 1
 - **La profundidad pasa a ser lineal.** NDC.z = −0.0020·(−9.754) − 1.0006 = −0.9811. Los tres vértices quedan cerca de −1 porque están muy cerca del plano near en comparación con far = 1000. En perspectiva estaban en torno a 0.94.
 
 ![ej19 ortográfica](Screenshots/ej19_4_orto.png)
-
----
-
-### Estructura del repositorio
-
-```
-.
-├── Readme.md                  (este documento)
-├── Docs/
-│   └── Seminario 5 - Mundos VIrtuales.md   (enunciado)
-├── Assets/
-│   ├── Scenes/                (una escena por ejercicio o grupo de ejercicios)
-│   ├── Scripts/               (scripts de los ejercicios + MatrixUtil.cs)
-│   ├── Materials/             (materiales de los cubos)
-│   └── Settings/              (URP)
-├── Packages/
-├── ProjectSettings/
-├── Scripts/                   (copia de Assets/Scripts para consultarlos sin abrir Unity)
-└── Screenshots/               (capturas y GIFs de cada ejercicio)
-```
