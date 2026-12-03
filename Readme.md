@@ -20,18 +20,18 @@ Resolución del seminario de transformaciones, cámaras y matrices en Unity.
 
 | Ej. | Tema | Escena | Script | Capturas |
 |---|---|---|---|---|
-| 1 | Funciones de traslación, rotación y escalado | — | — | — |
-| 2–3 | Orden de las transformaciones (R·S frente a S·R) | `Ejercicios_2_3` | — | `ej03_A_vs_B.png` |
-| 4 | `TransformPoint`: punto local → mundo | — | — | — |
-| 5–6 | Near Clip Plane: recorte parcial y total | `Ejercicios_5_6` | `Ej05_06_NearClip` | `ej05_*.png`, `ej06_*.png` |
-| 7 | FOV por código y Dolly Zoom | `Ejercicio_7` | `Ej07_DollyZoom` | `ej07.gif` |
-| 8 | Proyección ortográfica desde C# | `Ejercicio_8` | `Ej08_Proyeccion` | `ej08_*.png` |
-| 9 | Rotaciones con `Quaternion` | `Ejercicio_9` | `Ej09_Quaternions` | `ej09.gif` |
-| 10–13 | Matrices P (perspectiva y ortográfica), M y V | `Ejercicios_10_13` | `Ej10_13_Matrices` | `ej10_persp.png`, `ej11_ortho.png`, `ej13.png` |
-| 14 | Script que calcula la MVP | `Ejercicio_14` | `Ej14_MVP` | `ej14_consola.png` |
-| 15 | Rotación en el Start y matriz local → mundo | `Ejercicio_15` | `Ej15_RotacionStart` | `ej15.png` |
-| 16 | Matriz de modelo a mano | — | — | — |
-| 17–19 | Escena de tres cubos y depuración del pipeline | `Ejercicios_17_19` | `Ej17_19_DebugMatrices` | `ej17_*.png`, `ej18_diagrama.png`, `ej19_*.png` |
+| [1](#1-funciones-y-propiedades-para-traslación-rotación-y-escalado-local-y-global) | Funciones de traslación, rotación y escalado | — | — | — |
+| [2–3](#2-y-3-secuencia-a-escalar-y-luego-rotar-45-en-z-frente-a-secuencia-b-rotar-45-en-z-y-luego-escalar) | Orden de las transformaciones (R·S frente a S·R) | `Ejercicios_2_3` | — | `ej03_A_vs_B.png` |
+| [4](#4-coordenadas-globales-de-p_local--1-1-1-con-position-2-0-5-y-rotation-0-90-0) | `TransformPoint`: punto local → mundo | — | — | — |
+| [5–6](#5-esfera-de-radio-1-recortada-parcialmente-por-el-near-clip-plane) | Near Clip Plane: recorte parcial y total | `Ejercicios_5_6` | `Ej05_06_NearClip` | `ej05_*.png`, `ej06_*.png` |
+| [7](#7-cambiar-el-fov-por-código-y-efecto-dolly-zoom) | FOV por código y Dolly Zoom | `Ejercicio_7` | `Ej07_DollyZoom` | `ej07.gif` |
+| [8](#8-es-correcta-la-afirmación-sobre-proyectar-al-espacio-2d-con-orthographic) | Proyección ortográfica desde C# | `Ejercicio_8` | `Ej08_Proyeccion` | `ej08_*.png` |
+| [9](#9-rotaciones-usando-exclusivamente-quaternion) | Rotaciones con `Quaternion` | `Ejercicio_9` | `Ej09_Quaternions` | `ej09.gif` |
+| [10–13](#10-matriz-de-proyección-en-perspectiva-del-último-frame) | Matrices P (perspectiva y ortográfica), M y V | `Ejercicios_10_13` | `Ej10_13_Matrices` | `ej10_persp.png`, `ej11_ortho.png`, `ej13.png` |
+| [14](#14-script-que-calcula-la-mvp-y-la-muestra-por-consola) | Script que calcula la MVP | `Ejercicio_14` | `Ej14_MVP` | `ej14_consola.png` |
+| [15](#15-rotación-en-el-start-y-matriz-local--mundo-resultante) | Rotación en el Start y matriz local → mundo | `Ejercicio_15` | `Ej15_RotacionStart` | `ej15.png` |
+| [16](#16-matriz-de-modelo-para-position-3-1-1-rotation-0-0-0-y-scale-2-2-2) | Matriz de modelo a mano | — | — | — |
+| [17–19](#17-escena-con-cámara-suelo-y-tres-cubos--script-de-depuración-de-matrices) | Escena de tres cubos y depuración del pipeline | `Ejercicios_17_19` | `Ej17_19_DebugMatrices` | `ej17_*.png`, `ej18_diagrama.png`, `ej19_*.png` |
 
 ### Estructura del repositorio
 
