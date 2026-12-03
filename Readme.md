@@ -9,13 +9,13 @@ Fecha: 23 de octubre de 2026
 Resolución del seminario de transformaciones, cámaras y matrices en Unity. El enunciado está en [`Docs/Seminario 5 - Mundos VIrtuales.md`](Docs/Seminario%205%20-%20Mundos%20VIrtuales.md).
 
 - Las preguntas teóricas (1, 2–3, 4 y 16) se responden directamente con su justificación.
-- Las prácticas se han hecho en Unity con los scripts de [`Assets/Scripts/`](Assets/Scripts/). Cada ejercicio indica su escena, cómo reproducirlo, las capturas (carpeta [`Screenshots/`](Screenshots/)) y los **valores numéricos obtenidos en la ejecución**, comprobados con la teoría.
+- Las prácticas se han hecho en Unity con los scripts de [`Scripts/`](Scripts/). Cada ejercicio indica su escena, cómo reproducirlo, las capturas (carpeta [`Screenshots/`](Screenshots/)) y los **valores numéricos obtenidos en la ejecución**, comprobados con la teoría.
 
 ### Cómo abrir el proyecto
 
 1. Abrir la carpeta raíz del repositorio con **Unity 6000.6.3f1** (Unity 6.6, URP) desde Unity Hub. La carpeta `Library/` se regenera al abrirlo.
 2. Abrir la escena del ejercicio en `Assets/Scenes/` y pulsar **Play**.
-3. Los scripts usan botones `OnGUI`, no el teclado, así que funcionan con el Input System del proyecto. Todos usan [`MatrixUtil.cs`](Assets/Scripts/MatrixUtil.cs) para imprimir las matrices en pantalla y en la Console.
+3. Los scripts usan botones `OnGUI`, no el teclado, así que funcionan con el Input System del proyecto. Todos usan [`MatrixUtil.cs`](Scripts/MatrixUtil.cs) para imprimir las matrices en pantalla y en la Console.
 
 ### Índice
 
@@ -186,7 +186,7 @@ cam.nearClipPlane = 2.5f;   // 2 < near < 4  -> recorte parcial
 esfera.GetComponent<Renderer>().material.SetFloat("_Cull", 0f);
 ```
 
-Script completo: [`Assets/Scripts/Ej05_06_NearClip.cs`](Assets/Scripts/Ej05_06_NearClip.cs) (crea la esfera, la coloca y configura el frustum).
+Script completo: [`Scripts/Ej05_06_NearClip.cs`](Scripts/Ej05_06_NearClip.cs) (crea la esfera, la coloca y configura el frustum).
 
 > 🛠️ **Cómo reproducirlo** (escena `Ejercicios_5_6`)
 > 1. La **Main Camera** lleva `Ej05_06_NearClip` con **Modo = Ej5_RecortadaParcialmente**. La esfera la crea el script al pulsar **Play**.
@@ -243,7 +243,7 @@ La altura visible a una distancia *d* es `h = 2·d·tan(FOV/2)`. Si se reduce el
 
 El efecto produce una sensación de desorientación y se usa en cine (*Vértigo* de Hitchcock, *Tiburón*).
 
-Script: [`Assets/Scripts/Ej07_DollyZoom.cs`](Assets/Scripts/Ej07_DollyZoom.cs).
+Script: [`Scripts/Ej07_DollyZoom.cs`](Scripts/Ej07_DollyZoom.cs).
 
 > 🛠️ **Cómo reproducirlo** (escena `Ejercicio_7`)
 > 1. Un cubo como sujeto y tres cilindros detrás a distintas distancias, que hacen de fondo.
@@ -275,7 +275,7 @@ cam.orthographic = false;
 cam.fieldOfView = 60f;
 ```
 
-Script con botón para alternar: [`Assets/Scripts/Ej08_Proyeccion.cs`](Assets/Scripts/Ej08_Proyeccion.cs).
+Script con botón para alternar: [`Scripts/Ej08_Proyeccion.cs`](Scripts/Ej08_Proyeccion.cs).
 
 > 🛠️ **Escena `Ejercicio_8`:** un suelo y una fila de cubos iguales a distintas distancias. La cámara lleva `Ej08_Proyeccion`, con un botón que alterna `cam.orthographic`.
 > 📸 La misma escena en perspectiva (los cubos lejanos se ven más pequeños y las líneas convergen) y en ortográfica (todos del mismo tamaño y las paralelas siguen paralelas).
@@ -308,7 +308,7 @@ transform.rotation = Quaternion.RotateTowards(transform.rotation, qDestino, grad
 - El orden de la multiplicación decide si la rotación es global o local: `q * rot` gira en el espacio del mundo y `rot * q` en el espacio local.
 - `Slerp` interpola sobre la hipersfera unidad: la velocidad angular es constante y se evitan el *gimbal lock* y las deformaciones que daría interpolar ángulos de Euler. `SmoothStep` suaviza el principio y el final.
 
-Script de prueba: [`Assets/Scripts/Ej09_Quaternions.cs`](Assets/Scripts/Ej09_Quaternions.cs). En el Start rota 60° en Y global y, al pulsar el botón **Iniciar Slerp**, interpola (3 s) hasta mirar al objetivo.
+Script de prueba: [`Scripts/Ej09_Quaternions.cs`](Scripts/Ej09_Quaternions.cs). En el Start rota 60° en Y global y, al pulsar el botón **Iniciar Slerp**, interpola (3 s) hasta mirar al objetivo.
 
 > 🛠️ **Cómo reproducirlo** (escena `Ejercicio_9`)
 > 1. `Giratorio` es un cubo en (0, 0.5, 0) con un cubo hijo como "nariz" en local (0, 0, 0.75) y escala (0.2, 0.2, 0.5), para ver hacia dónde mira.
@@ -545,7 +545,7 @@ public class Ej14_MVP : MonoBehaviour
 }
 ```
 
-(Archivo: [`Assets/Scripts/Ej14_MVP.cs`](Assets/Scripts/Ej14_MVP.cs).)
+(Archivo: [`Scripts/Ej14_MVP.cs`](Scripts/Ej14_MVP.cs).)
 
 > 🛠️ **Escena `Ejercicio_14`:** la Main Camera lleva `Ej14_MVP` con el cubo como **Objeto**. El cálculo se hace en `Start` al pulsar **Play**.
 > 📸 Console con las cuatro matrices y el vértice de prueba en clip y NDC.
@@ -598,7 +598,7 @@ public class Ej15_RotacionStart : MonoBehaviour
 }
 ```
 
-(Archivo: [`Assets/Scripts/Ej15_RotacionStart.cs`](Assets/Scripts/Ej15_RotacionStart.cs).)
+(Archivo: [`Scripts/Ej15_RotacionStart.cs`](Scripts/Ej15_RotacionStart.cs).)
 
 **Qué debe salir:** antes de rotar, la submatriz 3×3 es la identidad (multiplicada por la escala) y la columna 4 es la posición. Después de rotar, la 3×3 pasa a contener la matriz de rotación (sus columnas son los nuevos `right`, `up` y `forward` del objeto, multiplicados por la escala) y **la columna de traslación no cambia**.
 
@@ -688,7 +688,7 @@ $$
 ![ej17_game](Screenshots/ej17_game.png)
 ![ej17_consola](Screenshots/ej17_consola.png)
 
-El script ([`Assets/Scripts/Ej17_19_DebugMatrices.cs`](Assets/Scripts/Ej17_19_DebugMatrices.cs)) hace esto para cada cubo:
+El script ([`Scripts/Ej17_19_DebugMatrices.cs`](Scripts/Ej17_19_DebugMatrices.cs)) hace esto para cada cubo:
 
 ```csharp
 Matrix4x4 M = cubo.localToWorldMatrix;
