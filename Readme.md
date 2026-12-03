@@ -1,4 +1,10 @@
-# Seminario 5 - Mundos Virtuales (resuelto)
+# Seminario 5 - Mundos Virtuales
+
+Asignatura: Interfaces Inteligentes  
+Universidad: Universidad de La Laguna  
+Titulación: Grado en Ingeniería Informática  
+Curso: 2026/2027  
+Fecha: 23 de octubre de 2026
 
 Resolución del seminario de transformaciones, cámaras y matrices en Unity. El enunciado está en [`Docs/Seminario 5 - Mundos VIrtuales.md`](Docs/Seminario%205%20-%20Mundos%20VIrtuales.md).
 
