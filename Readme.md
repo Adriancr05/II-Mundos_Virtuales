@@ -87,25 +87,25 @@ Con vectores columna (la convención de Unity), aplicar primero T1 y después T2
 
 Con c = cos 45° = s = sin 45° = √2/2 ≈ 0.7071:
 
-$$
+```math
 S=\begin{pmatrix}2&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}
 \qquad
 R_z(45^\circ)=\begin{pmatrix}c&-s&0&0\\s&c&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}
-$$
+```
 
 **Secuencia A:** M_A = R · S
 
-$$
+```math
 M_A=\begin{pmatrix}2c&-s&0&0\\2s&c&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}
 =\begin{pmatrix}1.414&-0.707&0&0\\1.414&0.707&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}
-$$
+```
 
 **Secuencia B:** M_B = S · R
 
-$$
+```math
 M_B=\begin{pmatrix}2c&-2s&0&0\\s&c&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}
 =\begin{pmatrix}1.414&-1.414&0&0\\0.707&0.707&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}
-$$
+```
 
 M_A ≠ M_B. Por ejemplo, el punto (1, 0, 0) acaba en (1.414, 1.414, 0) con A y en (1.414, 0.707, 0) con B.
 
@@ -155,7 +155,9 @@ Vector3 pGlobal2 = transform.localToWorldMatrix.MultiplyPoint3x4(new Vector3(1, 
 
 En Unity,
 
-$$R_y(\theta)=\begin{pmatrix}\cos\theta&0&\sin\theta\\0&1&0\\-\sin\theta&0&\cos\theta\end{pmatrix}$$
+```math
+R_y(\theta)=\begin{pmatrix}\cos\theta&0&\sin\theta\\0&1&0\\-\sin\theta&0&\cos\theta\end{pmatrix}
+```
 
 y con θ = 90°, (x, y, z) → (z, y, −x).
 
@@ -317,14 +319,14 @@ Matrix4x4 VPprev = cam.previousViewProjectionMatrix; // V·P usada en el frame a
 
 Forma de la matriz (n = near, f = far):
 
-$$
+```math
 P_{persp}=\begin{pmatrix}
 \dfrac{1}{aspect\cdot\tan(fov/2)}&0&0&0\\
 0&\dfrac{1}{\tan(fov/2)}&0&0\\
 0&0&-\dfrac{f+n}{f-n}&-\dfrac{2fn}{f-n}\\
 0&0&-1&0
 \end{pmatrix}
-$$
+```
 
 Ejemplo con FOV = 60°, aspect 16:9, near = 0.3 y far = 1000:
 
@@ -376,14 +378,14 @@ Matrix4x4 Pman = Matrix4x4.Ortho(-w, w, -h, h, cam.nearClipPlane, cam.farClipPla
 
 Forma (size = orthographicSize):
 
-$$
+```math
 P_{ortho}=\begin{pmatrix}
 \dfrac{1}{size\cdot aspect}&0&0&0\\
 0&\dfrac{1}{size}&0&0\\
 0&0&-\dfrac{2}{f-n}&-\dfrac{f+n}{f-n}\\
 0&0&0&1
 \end{pmatrix}
-$$
+```
 
 Ejemplo con size = 5, aspect 16:9, near = 0.3 y far = 1000:
 
@@ -599,11 +601,11 @@ M ANTES de rotar =                          M DESPUÉS de rotar (0, 45, 30) =
 - **La columna de traslación no cambia:** (0, 1, −10) antes y después.
 - Unity aplica los ángulos de Euler en orden Z, X, Y, así que la 3×3 es R = R_y(45°) · R_z(30°):
 
-$$
+```math
 \begin{pmatrix}0.7071&0&0.7071\\0&1&0\\-0.7071&0&0.7071\end{pmatrix}
 \begin{pmatrix}0.8660&-0.5&0\\0.5&0.8660&0\\0&0&1\end{pmatrix}=
 \begin{pmatrix}0.6124&-0.3536&0.7071\\0.5&0.8660&0\\-0.6124&0.3536&0.7071\end{pmatrix}
-$$
+```
 
   que coincide con la salida.
 - Las columnas son los nuevos ejes del objeto en el mundo: right = (0.6124, 0.5, −0.6124), up = (−0.3536, 0.866, 0.3536) y forward = (0.7071, 0, 0.7071).
@@ -615,18 +617,18 @@ $$
 
 M = T · R · S, con R = I:
 
-$$
+```math
 M=\begin{pmatrix}1&0&0&3\\0&1&0&1\\0&0&1&1\\0&0&0&1\end{pmatrix}
 \begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}
 \begin{pmatrix}2&0&0&0\\0&2&0&0\\0&0&2&0\\0&0&0&1\end{pmatrix}
 =\begin{pmatrix}2&0&0&3\\0&2&0&1\\0&0&2&1\\0&0&0&1\end{pmatrix}
-$$
+```
 
 Aplicada al punto local P = (0.5, 0.5, 0.5), en coordenadas homogéneas (0.5, 0.5, 0.5, 1):
 
-$$
+```math
 M\cdot P=\begin{pmatrix}2\cdot0.5+3\\2\cdot0.5+1\\2\cdot0.5+1\\1\end{pmatrix}=\begin{pmatrix}4\\2\\2\\1\end{pmatrix}
-$$
+```
 
 **P_world = (4, 2, 2)**
 
@@ -720,17 +722,17 @@ Diagrama como imagen (SVG renderizado a PNG), con los valores obtenidos en Unity
 
 **1) Local → World** (matriz M = T(−2, 0.5, 0), porque R = I y S = I)
 
-$$
+```math
 M=\begin{pmatrix}1&0&0&-2\\0&1&0&0.5\\0&0&1&0\\0&0&0&1\end{pmatrix},\quad
 M\begin{pmatrix}0.5\\0.5\\0.5\\1\end{pmatrix}=\begin{pmatrix}-1.5\\1\\0.5\\1\end{pmatrix}
-$$
+```
 
 **2) World → View** (cámara sin rotación: se resta su posición y se invierte Z)
 
-$$
+```math
 V=\begin{pmatrix}1&0&0&0\\0&1&0&-3\\0&0&-1&-10\\0&0&0&1\end{pmatrix},\quad
 V\begin{pmatrix}-1.5\\1\\0.5\\1\end{pmatrix}=\begin{pmatrix}-1.5\\-2\\-10.5\\1\end{pmatrix}
-$$
+```
 
 El vértice está 1.5 a la izquierda, 2 por debajo de la cámara y 10.5 por delante (z negativa = delante).
 
@@ -740,23 +742,23 @@ El vértice está 1.5 a la izquierda, 2 por debajo de la cámara y 10.5 por dela
 - P22 = −(1000.3)/(999.7) = −1.0006
 - P23 = −2·1000·0.3/999.7 = −0.6002
 
-$$
+```math
 P=\begin{pmatrix}0.9743&0&0&0\\0&1.7321&0&0\\0&0&-1.0006&-0.6002\\0&0&-1&0\end{pmatrix}
-$$
+```
 
-$$
+```math
 \text{clip}=P\begin{pmatrix}-1.5\\-2\\-10.5\\1\end{pmatrix}=
 \begin{pmatrix}0.9743\cdot(-1.5)\\1.7321\cdot(-2)\\(-1.0006)(-10.5)-0.6002\\10.5\end{pmatrix}=
 \begin{pmatrix}-1.4614\\-3.4641\\9.9061\\10.5\end{pmatrix}
-$$
+```
 
 El punto es visible porque −w ≤ x, y, z ≤ w.
 
 **4) Clip → NDC** (división de perspectiva entre w = 10.5)
 
-$$
+```math
 \text{NDC}=(-1.4614,\,-3.4641,\,9.9061)/10.5=(-0.1392,\,-0.3299,\,0.9434)
-$$
+```
 
 Todas las componentes están en [−1, 1], así que el punto está dentro del volumen de vista.
 
