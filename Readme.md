@@ -37,9 +37,8 @@ Resolución del seminario de transformaciones, cámaras y matrices en Unity.
 
 ```
 .
-├── Readme.md                  (este documento)
-├── Docs/
-│   └── Seminario 5 - Mundos VIrtuales.md   (enunciado)
+├── Readme.md                  (informe)
+├── Docs/                      (enunciado)
 ├── Assets/
 │   ├── Scenes/                (una escena por ejercicio o grupo de ejercicios)
 │   ├── Scripts/               (scripts de los ejercicios + MatrixUtil.cs)
