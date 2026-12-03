@@ -1,21 +1,20 @@
 # Seminario 5 - Mundos Virtuales
 
+Autores:
+- Adrián Castro Rodríguez
+- Cristhian Adoney Cruz Delgado
+- Michelangelo da Cruz Bochicchio
+
 Asignatura: Interfaces Inteligentes  
 Universidad: Universidad de La Laguna  
 Titulación: Grado en Ingeniería Informática  
 Curso: 2026/2027  
 Fecha: 23 de octubre de 2026
 
-Resolución del seminario de transformaciones, cámaras y matrices en Unity. El enunciado está en [`Docs/Seminario 5 - Mundos VIrtuales.md`](Docs/Seminario%205%20-%20Mundos%20VIrtuales.md).
+Resolución del seminario de transformaciones, cámaras y matrices en Unity.
 
 - Las preguntas teóricas (1, 2–3, 4 y 16) se responden directamente con su justificación.
 - Las prácticas se han hecho en Unity con los scripts de [`Scripts/`](Scripts/). Cada ejercicio indica su escena, cómo reproducirlo, las capturas (carpeta [`Screenshots/`](Screenshots/)) y los **valores numéricos obtenidos en la ejecución**, comprobados con la teoría.
-
-### Cómo abrir el proyecto
-
-1. Abrir la carpeta raíz del repositorio con **Unity 6000.6.3f1** (Unity 6.6, URP) desde Unity Hub. La carpeta `Library/` se regenera al abrirlo.
-2. Abrir la escena del ejercicio en `Assets/Scenes/` y pulsar **Play**.
-3. Los scripts usan botones `OnGUI`, no el teclado, así que funcionan con el Input System del proyecto. Todos usan [`MatrixUtil.cs`](Scripts/MatrixUtil.cs) para imprimir las matrices en pantalla y en la Console.
 
 ### Índice
 
@@ -33,8 +32,6 @@ Resolución del seminario de transformaciones, cámaras y matrices en Unity. El 
 | 15 | Rotación en el Start y matriz local → mundo | `Ejercicio_15` | `Ej15_RotacionStart` | `ej15.png` |
 | 16 | Matriz de modelo a mano | — | — | — |
 | 17–19 | Escena de tres cubos y depuración del pipeline | `Ejercicios_17_19` | `Ej17_19_DebugMatrices` | `ej17_*.png`, `ej18_diagrama.png`, `ej19_*.png` |
-
----
 
 ## 1. Funciones y propiedades para traslación, rotación y escalado (local y global)
 
@@ -61,8 +58,6 @@ Otras funciones útiles:
 - Matrices: `transform.localToWorldMatrix`, `transform.worldToLocalMatrix`, `Matrix4x4.TRS(t, r, s)`.
 
 > **Nota:** Unity no permite asignar una escala global directamente. Para conseguir una escala global `S`, hay que dividir por la escala del padre: `localScale = S / parent.lossyScale`, componente a componente.
-
----
 
 ## 2 y 3. Secuencia A (escalar y luego rotar 45° en Z) frente a secuencia B (rotar 45° en Z y luego escalar)
 
@@ -146,8 +141,6 @@ Para obtener de verdad la secuencia B (S·R) en Unity hay que usar **jerarquía*
 
 ![ej03_A_vs_B](Screenshots/ej03_A_vs_B.png)
 
----
-
 ## 4. Coordenadas globales de P_local = (1, 1, 1) con Position (2, 0, −5) y Rotation (0, 90, 0)
 
 **Función de Unity:** `Transform.TransformPoint`
@@ -170,8 +163,6 @@ y con θ = 90°, (x, y, z) → (z, y, −x).
 - Traslación: (1, 1, −1) + (2, 0, −5) = **(3, 1, −6)**
 
 (La operación inversa es `transform.InverseTransformPoint(pGlobal)`.)
-
----
 
 ## 5. Esfera de radio 1 recortada parcialmente por el Near Clip Plane
 
@@ -199,8 +190,6 @@ Script completo: [`Scripts/Ej05_06_NearClip.cs`](Scripts/Ej05_06_NearClip.cs) (c
 ![ej05 game](Screenshots/ej05_game.png)
 ![ej05 scene](Screenshots/ej05_scene.png)
 
----
-
 ## 6. Esfera completamente fuera de la vista por estar delante del plano cercano
 
 Con la misma escena (esfera en z ∈ [2, 4]), basta con poner el plano cercano **más lejos que el punto más alejado de la esfera** (near > 4). La esfera queda entera entre la cámara y el plano cercano, fuera del frustum, y no se renderiza:
@@ -219,8 +208,6 @@ cam.farClipPlane  = 100f; // far siempre debe ser > near
 
 ![ej06 game](Screenshots/ej06_game.png)
 ![ej06 scene](Screenshots/ej06_scene.png)
-
----
 
 ## 7. Cambiar el FOV por código y efecto Dolly Zoom
 
@@ -254,8 +241,6 @@ Script: [`Scripts/Ej07_DollyZoom.cs`](Scripts/Ej07_DollyZoom.cs).
 
 ![ej07 dolly zoom](Screenshots/ej07.gif)
 
----
-
 ## 8. ¿Es correcta la afirmación sobre "proyectar al espacio 2D" con Orthographic?
 
 **No del todo.** Es cierto que el cambio se hace en el Inspector de la cámara, en **Projection → Orthographic**, pero la justificación no es correcta:
@@ -282,8 +267,6 @@ Script con botón para alternar: [`Scripts/Ej08_Proyeccion.cs`](Scripts/Ej08_Pro
 
 ![ej08_persp](Screenshots/ej08_persp.png)
 ![ej08_ortho](Screenshots/ej08_ortho.png)
-
----
 
 ## 9. Rotaciones usando exclusivamente `Quaternion`
 
@@ -318,8 +301,6 @@ Script de prueba: [`Scripts/Ej09_Quaternions.cs`](Scripts/Ej09_Quaternions.cs). 
 > 📸 El Slerp completo, desde el cubo girado 60° hasta que apunta al objetivo (ángulo = 0°).
 
 ![ej09](Screenshots/ej09.gif)
-
----
 
 ## 10. Matriz de proyección en perspectiva del último frame
 
@@ -379,8 +360,6 @@ Ejemplo con FOV = 60°, aspect 16:9, near = 0.3 y far = 1000:
 - P₂₂ = −(f+n)/(f−n) = −1.0006 y P₂₃ = −2fn/(f−n) = −0.6002, que corresponden a **near = 0.3 y far = 1000**.
 - P₃₂ = −1, así que w_clip = −z_view: la división de perspectiva.
 - La versión GPU (Metal) usa ***reversed-Z*** con Z en [0, 1]: la fila 2 pasa a ser n/(f−n) = 0.0003 y fn/(f−n) = 0.3001, de modo que el plano near va a 1 y el far a 0.
-
----
 
 ## 11. Matriz de proyección ortográfica del último frame
 
@@ -444,8 +423,6 @@ La última fila es (0, 0, 0, 1), así que **w = 1**: no hay división de perspec
 
 **Observación:** en ese mismo volcado, `previousViewProjectionMatrix` todavía muestra la matriz **en perspectiva** (y con la Y invertida y *reversed-Z*, porque URP renderiza a textura). Es la del frame **anterior**, de antes de cambiar a ortográfica. Por tanto, para obtener la proyección realmente usada en el último frame lo fiable es `projectionMatrix` / `GL.GetGPUProjectionMatrix`, leídas después de renderizar.
 
----
-
 ## 12. Matriz local → mundo (World)
 
 ```csharp
@@ -474,8 +451,6 @@ M (localToWorldMatrix de Cube) =
 - Columna 3 = posición (1, 0.5, 3)
 
 Es decir, M = T · R · S.
-
----
 
 ## 13. Matriz mundo → vista y el cambio de signo de Z
 
@@ -511,8 +486,6 @@ Consecuencias:
 > Cambia de signo la **tercera fila (fila Z)**: (0, 0, 1, 10) pasa a ser (0, 0, −1, −10). Es exactamente la reflexión `Scale(1, 1, −1)`. Por ejemplo, el origen del mundo, que está 10 unidades **delante** de la cámara, queda en z_view = **−10**.
 
 ![ej13](Screenshots/ej13.png)
-
----
 
 ## 14. Script que calcula la MVP y la muestra por consola
 
@@ -573,8 +546,6 @@ public class Ej14_MVP : MonoBehaviour
 - En P, P₀₀ = 0.5030 en lugar de 0.9036 porque la Game View era más ancha en esta ejecución (aspect = 1.7321 / 0.5030 ≈ 3.44). El resto de P (FOV 60°, near 0.3, far 1000) es igual.
 - La **última fila de la MVP** es (−0.7071, 0, 0.7071, 13): es la fila Z de V·M con el signo cambiado, porque la fila (0, 0, −1, 0) de P hace w_clip = −z_view.
 - El vértice (0.5, 0.5, 0.5) da w = 13, que es la profundidad a la que está delante de la cámara. Al dividir entre w queda en NDC (0.066, 0.067, 0.954), dentro del cubo [−1, 1]³, así que es **visible** y está cerca del centro de la pantalla, como se ve en la Game View.
-
----
 
 ## 15. Rotación en el Start y matriz local → mundo resultante
 
@@ -640,8 +611,6 @@ $$
 
 ![ej15](Screenshots/ej15.png)
 
----
-
 ## 16. Matriz de modelo para Position (3, 1, 1), Rotation (0, 0, 0) y Scale (2, 2, 2)
 
 M = T · R · S, con R = I:
@@ -662,8 +631,6 @@ $$
 **P_world = (4, 2, 2)**
 
 (En Unity: `transform.TransformPoint(new Vector3(0.5f,0.5f,0.5f))` devuelve (4, 2, 2).)
-
----
 
 ## 17. Escena con cámara, suelo y tres cubos + script de depuración de matrices
 
@@ -729,8 +696,6 @@ En los tres casos el cálculo manual (P·V·M) coincide con `Camera.WorldToScree
 **Observaciones:**
 - Los cubos rojo y azul están a la misma profundidad, así que tienen el mismo w (10.5), la misma y en NDC y la misma y en pantalla. Son simétricos en x respecto al centro, salvo por el +0.5 del vértice.
 - El verde está más lejos (w = 13.5). Su NDC.z es mayor (0.956) y su y en NDC está más cerca de 0 que en los otros: al alejarse, el punto converge hacia el centro de la imagen. Es el efecto de la perspectiva.
-
----
 
 ## 18. Recorrido del vértice (0.5, 0.5, 0.5) del cubo rojo por el pipeline
 
@@ -815,8 +780,6 @@ Todas las componentes están en [−1, 1], así que el punto está dentro del vo
 | Screen | (826.4, 361.8) px, depth 0.9717 | píxeles |
 
 > ✅ **Comprobación con la salida del script (ejercicio 17), Game View a 1920×1080:** la fila de CuboRojo coincide **exactamente** con el cálculo manual: P00 = 0.9743, Clip = (−1.4614, −3.4641, 9.9061, 10.5), NDC = (−0.1392, −0.3299, 0.9434) y Screen = (826.4, 361.8) px con depth 0.9717. `Camera.WorldToScreenPoint` devuelve los mismos x e y, y en z la distancia, 10.5.
-
----
 
 ## 19. Cambios en M, V y P al mover objetos, rotar la cámara y cambiar la proyección
 
