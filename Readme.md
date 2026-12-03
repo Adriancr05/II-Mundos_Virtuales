@@ -553,7 +553,7 @@ public class Ej15_RotacionStart : MonoBehaviour
 }
 ```
 
-(Archivo: [`Scripts/Ej15_RotacionStart.cs`](Scripts/Ej15_RotacionStart.cs).)
+Script: [`Scripts/Ej15_RotacionStart.cs`](Scripts/Ej15_RotacionStart.cs).
 
 **Qué debe salir:** antes de rotar, la submatriz 3×3 es la identidad (multiplicada por la escala) y la columna 4 es la posición. Después de rotar, la 3×3 pasa a contener la matriz de rotación (sus columnas son los nuevos `right`, `up` y `forward` del objeto, multiplicados por la escala) y **la columna de traslación no cambia**.
 
