@@ -743,7 +743,7 @@ Todas las componentes están en [−1, 1], así que el punto está dentro del vo
 | NDC | (−0.1392, −0.3299, 0.9434) | cubo normalizado [−1, 1]³ |
 | Screen | (826.4, 361.8) px, depth 0.9717 | píxeles |
 
-> ✅ **Comprobación con la salida del script (ejercicio 17), Game View a 1920×1080:** la fila de CuboRojo coincide **exactamente** con el cálculo manual: P00 = 0.9743, Clip = (−1.4614, −3.4641, 9.9061, 10.5), NDC = (−0.1392, −0.3299, 0.9434) y Screen = (826.4, 361.8) px con depth 0.9717. `Camera.WorldToScreenPoint` devuelve los mismos x e y, y en z la distancia, 10.5.
+> **Comprobación con la salida del script (ejercicio 17), Game View a 1920×1080:** la fila de CuboRojo coincide **exactamente** con el cálculo manual: P00 = 0.9743, Clip = (−1.4614, −3.4641, 9.9061, 10.5), NDC = (−0.1392, −0.3299, 0.9434) y Screen = (826.4, 361.8) px con depth 0.9717. `Camera.WorldToScreenPoint` devuelve los mismos x e y, y en z la distancia, 10.5.
 
 ## 19. Cambios en M, V y P al mover objetos, rotar la cámara y cambiar la proyección
 
