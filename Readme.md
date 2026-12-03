@@ -502,7 +502,7 @@ public class Ej14_MVP : MonoBehaviour
 }
 ```
 
-Script: [`Scripts/Ej14_MVP.cs`](Scripts/Ej14_MVP.cs)
+Script: [`Scripts/Ej14_MVP.cs`](Scripts/Ej14_MVP.cs).
 
 > **Escena `Ejercicio_14`:** la Main Camera lleva `Ej14_MVP` con el cubo como **Objeto**. El cálculo se hace en `Start` al pulsar **Play**.
 > Console con las cuatro matrices y el vértice de prueba en clip y NDC.
